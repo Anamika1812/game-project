@@ -1,0 +1,131 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+.body{
+    background: url("../bg3.png");
+    min-height: 100vh;
+    background-size: 110vw 100vh;
+    background-repeat: no-repeat;
+    display:flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#scoreBox{
+    
+    
+    
+    font-size: 39px;
+    font-weight: bold;
+    font-family: 'New Tegomin', serif;
+    display:flex;
+    
+    position: absolute; 
+    top: 20px;
+    right: 20px;
+    
+    
+    z-index: 5; 
+    
+    
+}
+
+
+#hiscoreBox{
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    z-index: 5;
+    font-size: 39px;
+    font-weight: bold;
+    font-family: 'New Tegomin', serif;
+    display:flex;
+}
+
+/* If you intended to style a .score-panel class, move it outside of #hiscoreBox */
+.score-panel {
+    position: absolute; 
+    top: 20px;
+    right: 20px;
+    z-index: 5; 
+}
+#board{
+   /* background: linear-gradient(#87CEEB, #90EE90);
+    width: 90vmin;
+    height: 92vmin;
+    border: 2px solid black;
+    display:grid;
+    grid-template-rows: repeat(18,1fr);
+    grid-template-columns: repeat(18,1fr);*/
+    background: linear-gradient(to right bottom, #385b24, #a0d468); 
+    width: 90vmin;
+    height: 90vmin; /* Set height equal to width for a perfect square */
+    border: 10px solid #5a3c26; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); 
+    display:grid;
+    grid-template-rows: repeat(18,1fr);
+    grid-template-columns: repeat(18,1fr);
+    z-index: 10;
+
+}
+.head{
+    background: linear-gradient(rgb(240, 124, 124), rgb(228, 228, 129));
+    border: 2px solid rgb(34, 4, 34); 
+    transform: scale(1.02);
+    border-radius: 9px;
+}
+
+.snake{
+    background-color: purple;
+    
+}
+
+.food{
+    background: linear-gradient(red, purple);
+    
+}
+/* Existing CSS goes here, before the media queries */
+
+/* --- Media Queries --- */
+@media screen and (max-width: 600px) {
+    
+    /* Adjust the main body padding for smaller screens if necessary */
+    .body {
+        /* You might want a little more breathing room */
+        padding: 10px;
+    }
+
+    /* Scale down the game board slightly and adjust border/shadow */
+    #board {
+        width: 95vw; /* Use viewport width for better fit on all small screens */
+        height: 95vw;
+        max-width: 450px; /* Keep a maximum size even on small tablets */
+        max-height: 450px;
+        border: 5px solid #5a3c26; /* Thinner border */
+        border-radius: 10px; /* Smaller border radius */
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5); /* Smaller shadow */
+    }
+
+    /* Adjust the score display for smaller screens */
+    #scoreBox {
+        font-size: 28px; /* Smaller font size */
+        top: 10px; /* Move closer to the top */
+        right: 10px; /* Move closer to the right */
+    }
+
+    /* Adjust the high score display for smaller screens */
+    #hiscoreBox {
+        font-size: 28px; /* Smaller font size */
+        top: 40px; /* Adjust position relative to the new #scoreBox position */
+        right: 10px; /* Align with #scoreBox */
+    }
+
+    /* If you keep the .score-panel, adjust it too */
+    .score-panel {
+        top: 10px;
+        right: 10px;
+    }
+}
